@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sukoon PG — Aundh, Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  /* ── CSS VARIABLES ── */
+  :root {
+    --black: #0d0d0d;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #e8441a;
+    --accent2: #1a3de8;
+    --border: 3px solid #0d0d0d;
+    --border-thin: 1.5px solid #0d0d0d;
+    --mono: 'Space Mono', monospace;
+    --display: 'Unbounded', sans-serif;
+    --gap: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--gap);
+    height: 56px;
+    border-bottom: 3px solid var(--accent);
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(34px, 3vw, 18px);
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #aaa;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--white) !important;
+    padding: 6px 14px;
+    border: 2px solid var(--accent);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-cta:hover { background: transparent; color: var(--accent) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); display: block; transition: 0.2s; }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 56px;
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--border);
+  }
+  .hero-left {
+    background: var(--black);
+    color: var(--white);
+    padding: clamp(2rem, 6vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-right: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hero-tag::before { content: '●'; font-size: 8px; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:0} }
+  .hero-h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 12px;
+    color: #999;
+    max-width: 320px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .badge {
+    border: 1.5px solid #333;
+    color: #aaa;
+    font-size: 10px;
+    padding: 4px 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .badge.active { border-color: var(--accent); color: var(--accent); }
+  .hero-rating {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 12px;
+    color: #888;
+  }
+  .rating-score {
+    font-family: var(--display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stars { color: var(--accent); letter-spacing: 2px; }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-ticker {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .hero-ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+  }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .carousel-wrap {
+    position: absolute;
+    inset: 36px 0 0;
+    overflow: hidden;
+  }
+  .carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    background: #222;
+    overflow: hidden;
+  }
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+  .carousel-slide .slide-num {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    font-family: var(--display);
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.5);
+    padding: 4px 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .carousel-controls {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 10;
+  }
+  .c-btn {
+    width: 40px; height: 40px;
+    border: 2px solid rgba(255,255,255,0.4);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: var(--mono);
+  }
+  .c-btn:hover { border-color: var(--accent); background: var(--accent); }
+  .carousel-dots {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .dot.active { background: var(--accent); transform: scale(1.4); }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--accent);
+    color: var(--white);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: var(--border);
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: ticker 25s linear infinite;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section { border-bottom: var(--border); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: clamp(2rem, 5vw, 4rem) 0 2rem;
+    border-bottom: var(--border-thin);
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+  .section-num {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 1;
+    color: rgba(13,13,13,0.08);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(1.4rem, 4vw, 2.5rem);
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* ── ABOUT / STATS ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .about-text {
+    padding: 0 var(--gap) clamp(2rem,5vw,4rem) 0;
+    border-right: var(--border-thin);
+  }
+  .about-text p { color: #444; line-height: 1.9; font-size: 13px; margin-bottom: 1rem; }
+  .about-stats {
+    padding: 0 0 clamp(2rem,5vw,4rem) var(--gap);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .stat-box {
+    padding: 1.5rem;
+    border: var(--border-thin);
+    border-top: none;
+    border-left: none;
+  }
+  .stat-box:nth-child(odd) { border-left: var(--border-thin); }
+  .stat-val {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 0.3rem;
+  }
+
+  /* ── AMENITIES ── */
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0;
+    margin-bottom: clamp(2rem,5vw,4rem);
+  }
+  .amenity-card {
+    border: var(--border-thin);
+    border-top: none;
+    border-left: none;
+    padding: 1.5rem 1.25rem;
+    transition: background 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .amenity-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .amenity-card:hover { background: var(--black); color: var(--white); }
+  .amenity-card:hover .amenity-icon { color: var(--accent); }
+  .amenity-card:hover::after { width: 100%; }
+  .amenity-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .amenity-name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .amenity-desc { font-size: 11px; color: #777; margin-top: 0.25rem; }
+  .amenity-card:hover .amenity-desc { color: #aaa; }
+
+  /* ── ROOM TYPES ── */
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0;
+    margin-bottom: clamp(2rem,5vw,4rem);
+  }
+  .room-card {
+    border: var(--border-thin);
+    border-top: none;
+    border-left: none;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .room-card.featured {
+    background: var(--black);
+    color: var(--white);
+  }
+  .room-card.featured .room-price-label { color: #777; }
+  .room-card:not(.featured):hover { background: var(--cream); }
+  .room-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+  .room-name {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+  .room-features { list-style: none; margin-bottom: 1.5rem; }
+  .room-features li {
+    font-size: 11px;
+    color: #666;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .room-features li::before { content: '→'; color: var(--accent); font-size: 10px; }
+  .room-card.featured .room-features li { color: #aaa; border-bottom-color: rgba(255,255,255,0.08); }
+  .room-price {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .room-price-label { font-size: 11px; color: #888; margin-top: 0.2rem; }
+  .room-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    font-weight: 700;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-filter {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .filter-btn {
+    border: 1.5px solid var(--black);
+    background: transparent;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0;
+    margin-bottom: clamp(2rem,5vw,4rem);
+  }
+  .review-card {
+    border: var(--border-thin);
+    border-top: none;
+    border-left: none;
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .review-card:hover { background: var(--black); color: var(--white); }
+  .review-card:hover .review-body { color: #aaa; }
+  .review-card:hover .review-date { color: #666; }
+  .review-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .review-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .review-name { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .review-date { font-size: 10px; color: #888; margin-top: 2px; }
+  .review-stars { color: var(--accent); font-size: 12px; margin-bottom: 0.75rem; }
+  .review-body { font-size: 12px; color: #555; line-height: 1.7; }
+  .review-card.negative .review-avatar { background: #444; }
+  .hidden-review { display: none; }
+
+  /* ── MAP / CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .contact-info {
+    padding: clamp(2rem,5vw,4rem) var(--gap) clamp(2rem,5vw,4rem) 0;
+    border-right: var(--border-thin);
+  }
+  .contact-info h3 {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    align-items: flex-start;
+  }
+  .contact-icon { color: var(--accent); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .contact-key { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; }
+  .contact-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .payment-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .pay-tag {
+    border: 1px solid #ccc;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    color: #666;
+  }
+  .map-placeholder {
+    background: #0d0d0d;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-inner {
+    height: 100%;
+    min-height: 400px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .map-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(232,68,26,0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,68,26,0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .map-pin {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+  }
+  .map-pin-dot {
+    width: 18px; height: 18px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 0 0 rgba(232,68,26,0.4);
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(232,68,26,0.4); }
+    70% { box-shadow: 0 0 0 20px rgba(232,68,26,0); }
+    100% { box-shadow: 0 0 0 0 rgba(232,68,26,0); }
+  }
+  .map-pin-label {
+    margin-top: 8px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .map-open-btn {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border: 2px solid var(--accent);
+  }
+  .map-open-btn:hover { background: transparent; color: var(--accent); }
+
+  /* ── CONTACT FORM ── */
+  .form-section {
+    padding: clamp(2rem,5vw,4rem) 0;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .form-left {
+    padding-right: var(--gap);
+    border-right: var(--border-thin);
+  }
+  .form-left p {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .availability-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2a9d2a;
+    font-weight: 700;
+  }
+  .availability-tag::before {
+    content: '●';
+    font-size: 8px;
+    animation: blink 1.5s infinite;
+    color: #2a9d2a;
+  }
+  .form-right { padding-left: var(--gap); }
+  .form-field { margin-bottom: 1rem; }
+  .form-field label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    background: transparent;
+    border: var(--border-thin);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 10px 14px;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    appearance: none;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus { border-color: var(--accent); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .submit-btn {
+    background: var(--black);
+    color: var(--white);
+    border: var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 0.5rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .submit-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .form-success {
+    display: none;
+    background: var(--black);
+    color: var(--white);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 13px;
+  }
+  .form-success strong { color: var(--accent); display: block; font-family: var(--display); font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    border-top: var(--border);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 0;
+    border-bottom: 1.5px solid #222;
+  }
+  .footer-col {
+    padding: clamp(1.5rem,4vw,3rem);
+    border-right: 1.5px solid #222;
+  }
+  .footer-col:last-child { border-right: none; }
+  .footer-logo {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-tagline { font-size: 11px; color: #666; line-height: 1.7; max-width: 280px; }
+  .footer-heading {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.5rem; }
+  .footer-links a { font-size: 12px; color: #888; transition: color 0.15s; }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-bottom {
+    padding: 1.25rem var(--gap);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .est-tag { color: #333; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { min-height: 60vh; }
+    .hero-right { min-height: 50vw; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-text { border-right: none; border-bottom: var(--border-thin); padding: 0 0 2rem; }
+    .about-stats { padding: 2rem 0 0; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-info { border-right: none; border-bottom: var(--border-thin); padding: 2rem 0; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-left { border-right: none; padding-right: 0; border-bottom: var(--border-thin); padding-bottom: 2rem; margin-bottom: 2rem; }
+    .form-right { padding-left: 0; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-col { border-right: none; border-bottom: 1.5px solid #222; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 56px; left: 0; right: 0; background: var(--black); padding: 1rem var(--gap); border-bottom: 3px solid var(--accent); gap: 1rem; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .hero-h1 { font-size: 2.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">Sukoon<span>.</span></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now →</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Now Accepting Residents</div>
+    <h1 class="hero-h1">Your Home <em>Away<br>From Home</em></h1>
+    <p class="hero-sub">Premium paying guest accommodation for students and working professionals in the heart of Aundh, Pune.</p>
+    <div class="hero-badges" id="hero-badges"></div>
+    <div class="hero-rating">
+      <div class="rating-score" id="rating-score"></div>
+      <div>
+        <div class="stars" id="hero-stars"></div>
+        <div style="font-size:11px;color:#666;margin-top:3px" id="review-count"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-ticker">
+      <span class="hero-ticker-inner" id="ticker-text"></span>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="carousel-track"></div>
+    </div>
+    <div class="carousel-controls">
+      <button class="c-btn" onclick="carouselPrev()" aria-label="Previous slide">←</button>
+      <button class="c-btn" onclick="carouselNext()" aria-label="Next slide">→</button>
+    </div>
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar" aria-hidden="true">
+  <span class="marquee-inner" id="marquee-text"></span>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="section-num">01</div>
+      <h2 class="section-title">About Sukoon PG</h2>
+    </div>
+    <div class="about-grid fade-up">
+      <div class="about-text" id="about-text"></div>
+      <div class="about-stats" id="about-stats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="section-num">02</div>
+      <h2 class="section-title">Amenities</h2>
+    </div>
+    <div class="amenities-grid fade-up" id="amenities-grid"></div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="section-num">03</div>
+      <h2 class="section-title">Room Types</h2>
+    </div>
+    <div class="rooms-grid fade-up" id="rooms-grid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="section-num">04</div>
+      <h2 class="section-title">What Residents Say</h2>
+    </div>
+    <div class="reviews-filter fade-up" id="reviews-filter"></div>
+    <div class="reviews-grid fade-up" id="reviews-grid"></div>
+    <div style="text-align:center;padding-bottom:3rem">
+      <button class="filter-btn" id="load-more-btn" onclick="loadMoreReviews()">Load More Reviews</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + MAP -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info container fade-up" style="padding-right:var(--gap);max-width:100%;" id="contact-info"></div>
+    <div class="map-placeholder fade-up">
+      <div class="map-inner">
+        <div class="map-grid"></div>
+        <div class="map-pin">
+          <div class="map-pin-dot"></div>
+          <div class="map-pin-label">Sukoon PG · Aundh</div>
+        </div>
+        <button class="map-open-btn" onclick="openMap()">Open in Maps →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section style="border-bottom:var(--border)">
+  <div class="container form-section fade-up">
+    <div class="form-grid">
+      <div class="form-left">
+        <h3 style="font-family:var(--display);font-weight:900;font-size:1.5rem;letter-spacing:-0.03em;text-transform:uppercase;margin-bottom:1rem;">Book Your<br>Spot Now</h3>
+        <p>Interested in staying with us? Drop an enquiry and our team will reach out within 24 hours to confirm availability and walk you through the process.</p>
+        <div class="availability-tag">Beds Currently Available</div>
+        <div style="margin-top:2rem;border-top:1px solid rgba(0,0,0,0.1);padding-top:1.5rem;">
+          <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin-bottom:0.5rem;">Payment Methods</div>
+          <div class="payment-icons" id="form-payment-icons"></div>
+        </div>
+      </div>
+      <div class="form-right">
+        <div id="enquiry-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Full Name *</label>
+              <input type="text" id="f-name" placeholder="Your name" />
+            </div>
+            <div class="form-field">
+              <label>Phone *</label>
+              <input type="tel" id="f-phone" placeholder="+91 98765 XXXXX" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Email Address</label>
+            <input type="email" id="f-email" placeholder="you@example.com" />
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Room Preference</label>
+              <select id="f-room">
+                <option value="">Select type</option>
+                <option>Single Room</option>
+                <option>Double Sharing</option>
+                <option>Triple Sharing</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Move-in Date</label>
+              <input type="date" id="f-date" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Message (Optional)</label>
+            <textarea id="f-msg" rows="3" placeholder="Any special requirements or questions..."></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitForm()">Send Enquiry →</button>
+        </div>
+        <div class="form-success" id="form-success">
+          <strong>Enquiry Sent!</strong>
+          We'll reach out within 24 hours. Welcome to Sukoon!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" id="footer-grid"></div>
+  <div class="footer-bottom">
+    <span id="footer-est"></span>
+    <span>Sukoon PG &copy; 2025. All rights reserved.</span>
+    <span style="color:#333">Aundh, Pune — 411007</span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA — Edit these arrays/objects to update
+═══════════════════════════════════════════ */
+const DATA = {
+  pg: {
+    name: "Sukoon PG",
+    tagline: "Budget-friendly, homely, and well-maintained.",
+    established: 2020,
+    rating: 4.5,
+    reviewCount: 41,
+    photoCount: 83,
+    address: "Niyoshi Nagar, House No. 66, Parihar Chowk Road,\nNear Bank of Maharashtra, Aundh, Pune – 411007",
+    phone: "+91 XXXXX XXXXX",
+    hours: "Open 24 Hours, 7 Days a Week",
+    mapLat: 18.561947,
+    mapLng: 73.801687,
+    about: [
+      "Sukoon PG was established in 2020 with a simple mission: to provide students and working professionals a clean, safe, and genuinely comfortable place to call home in Aundh, Pune.",
+      "Located near Bank of Maharashtra, Parihar Chowk, the property enjoys excellent connectivity to major IT hubs, universities, and daily conveniences. Our spacious rooms with large windows fill the space with natural light, creating a warm and welcoming atmosphere.",
+      "With 41 verified reviews and a 4.5-star rating, Sukoon PG continues to be a top-rated PG accommodation in the Aundh area — trusted by students, IT professionals, and newcomers to the city."
+    ]
+  },
+  stats: [
+    { val: "4.5★", label: "Avg. Rating" },
+    { val: "41+", label: "Verified Reviews" },
+    { val: "83", label: "Photos Listed" },
+    { val: "2020", label: "Est. Year" }
+  ],
+  badges: [
+    { label: "Boys Only", active: true },
+    { label: "Student Friendly", active: true },
+    { label: "24×7 Open", active: false },
+    { label: "Aundh, Pune", active: false }
+  ],
+  amenities: [
+    { icon: "📶", name: "High-Speed Wi-Fi", desc: "Reliable internet for work & study" },
+    { icon: "🛏️", name: "Furnished Rooms", desc: "Bed, mattress & cupboard included" },
+    { icon: "🧹", name: "Daily Housekeeping", desc: "Rooms cleaned every day" },
+    { icon: "🍽️", name: "Food Services", desc: "Home-style meals available" },
+    { icon: "🚿", name: "Attached Bath", desc: "Clean, hygienic bathrooms" },
+    { icon: "🪟", name: "Natural Lighting", desc: "Large windows, bright spaces" },
+    { icon: "🔒", name: "24×7 Security", desc: "Safe & monitored premises" },
+    { icon: "🚌", name: "Transport Access", desc: "Well-connected to local transit" },
+    { icon: "💳", name: "Easy Payments", desc: "UPI, Paytm, PhonePe & more" },
+    { icon: "📋", name: "Minimal Paperwork", desc: "Hassle-free onboarding" },
+    { icon: "🔧", name: "Quick Maintenance", desc: "Issues resolved within a day" },
+    { icon: "🌤️", name: "Great Atmosphere", desc: "Homely, cozy community vibe" }
+  ],
+  rooms: [
+    {
+      tag: "Most Popular",
+      name: "Double Sharing",
+      features: ["Two occupants per room", "Shared bathroom", "Individual cupboards", "Wi-Fi included"],
+      price: "₹6,500",
+      priceLabel: "per person / month",
+      featured: true
+    },
+    {
+      tag: "Best Value",
+      name: "Triple Sharing",
+      features: ["Three occupants per room", "Shared bathroom", "Individual storage", "Budget-friendly"],
+      price: "₹5,000",
+      priceLabel: "per person / month",
+      featured: false
+    },
+    {
+      tag: "Premium",
+      name: "Single Room",
+      features: ["Private room", "Personal space", "Individual cupboard", "Ideal for professionals"],
+      price: "₹9,000",
+      priceLabel: "per month",
+      featured: false
+    }
+  ],
+  reviews: [
+    { name: "Shubham Chaudhari", date: "26 May 2025", stars: 5, body: "Excellent place to stay — very budget-friendly with large windows that let in tons of natural light. The cozy, comfortable vibe makes it a wonderful choice for anyone seeking a pleasant living space.", positive: true },
+    { name: "Dhiraj", date: "20 Jun 2025", stars: 5, body: "Clean rooms filled with natural sunlight, friendly staff, and an easy booking process. Well-connected to local transport and very budget-friendly — the perfect choice for comfort without breaking the bank.", positive: true },
+    { name: "Arya Bhangare", date: "17 Jun 2025", stars: 5, body: "Excellent service with spacious accommodations. Daily cleaning is maintained and any issues are promptly addressed by the owner, often within a day.", positive: true },
+    { name: "Het Patel", date: "28 May 2025", stars: 5, body: "Clean, spacious rooms perfect for budget travelers. The food services are reliable and delicious. A great economical choice with a truly homely atmosphere.", positive: true },
+    { name: "Harsh Vardhan Singh", date: "27 May 2025", stars: 5, body: "The perfect choice for budget-conscious travelers. Clean rooms, well-maintained facilities, and friendly service — you feel right at home. Highly recommend!", positive: true },
+    { name: "Shakil", date: "26 May 2025", stars: 5, body: "Easy booking with minimal paperwork, fantastic location, and spacious, well-maintained rooms. Overall room quality is very good. Highly recommend!", positive: true },
+    { name: "Vikram", date: "27 May 2025", stars: 4, body: "Good overall experience. Rooms are clean, well-maintained and come with necessary amenities including bed, cupboard, and Wi-Fi. Housekeeping staff does a decent job.", positive: true },
+    { name: "Sandeep", date: "27 May 2025", stars: 5, body: "Having a great experience at this PG. Very comfortable and well-managed.", positive: true },
+    { name: "Rakesh Shah", date: "29 Apr 2025", stars: 5, body: "Best PG in Aundh. The owner is very cooperative and friendly.", positive: true }
+  ],
+  paymentMethods: ["Cash", "UPI", "PhonePe", "Amazon Pay", "MobiKwik", "Paytm", "JioMoney"],
+  images: [
+    { label: "Reception", color: "#1a1a2e" },
+    { label: "Common Room", color: "#16213e" },
+    { label: "Bedroom", color: "#0f3460" },
+    { label: "Kitchen", color: "#1b1b2f" },
+    { label: "Exterior", color: "#13131a" }
+  ],
+  tickerItems: [
+    "★ Rated 4.5/5 on JustDial",
+    "● Boys PG · Aundh, Pune",
+    "★ 41 Verified Reviews",
+    "● Near Bank of Maharashtra",
+    "★ 24×7 Open",
+    "● Daily Housekeeping",
+    "★ Established 2020"
+  ]
+};
+
+/* ═══════════════════ RENDER FUNCTIONS ═══════════════════ */
+
+function init() {
+  renderHero();
+  renderTicker();
+  renderMarquee();
+  renderAbout();
+  renderAmenities();
+  renderRooms();
+  renderReviews();
+  renderContact();
+  renderFooter();
+  initCarousel();
+  initScrollObserver();
+}
+
+function renderHero() {
+  // Badges
+  const badgesEl = document.getElementById('hero-badges');
+  DATA.badges.forEach(b => {
+    badgesEl.innerHTML += `<span class="badge${b.active?' active':''}">${b.label}</span>`;
+  });
+  // Rating
+  document.getElementById('rating-score').textContent = DATA.pg.rating;
+  document.getElementById('hero-stars').textContent = '★'.repeat(Math.round(DATA.pg.rating)) + '☆'.repeat(5 - Math.round(DATA.pg.rating));
+  document.getElementById('review-count').textContent = `Based on ${DATA.pg.reviewCount} reviews · ${DATA.pg.photoCount} photos`;
+}
+
+function renderTicker() {
+  const text = DATA.tickerItems.join(' &nbsp;&nbsp; · &nbsp;&nbsp; ');
+  document.getElementById('ticker-text').innerHTML = text + ' &nbsp;&nbsp; · &nbsp;&nbsp; ' + text;
+}
+
+function renderMarquee() {
+  const text = DATA.tickerItems.join(' &nbsp;&nbsp; / &nbsp;&nbsp; ');
+  document.getElementById('marquee-text').innerHTML = text + ' &nbsp;&nbsp; / &nbsp;&nbsp; ' + text;
+}
+
+function renderAbout() {
+  const aboutEl = document.getElementById('about-text');
+  aboutEl.innerHTML = DATA.pg.about.map(p => `<p>${p}</p>`).join('');
+  const statsEl = document.getElementById('about-stats');
+  statsEl.innerHTML = DATA.stats.map(s =>
+    `<div class="stat-box"><div class="stat-val">${s.val}</div><div class="stat-label">${s.label}</div></div>`
+  ).join('');
+}
+
+function renderAmenities() {
+  const el = document.getElementById('amenities-grid');
+  el.innerHTML = DATA.amenities.map(a =>
+    `<div class="amenity-card">
+      <div class="amenity-icon">${a.icon}</div>
+      <div class="amenity-name">${a.name}</div>
+      <div class="amenity-desc">${a.desc}</div>
+    </div>`
+  ).join('');
+}
+
+function renderRooms() {
+  const el = document.getElementById('rooms-grid');
+  el.innerHTML = DATA.rooms.map(r =>
+    `<div class="room-card${r.featured?' featured':''}">
+      ${r.featured ? `<div class="room-badge">Popular</div>` : ''}
+      <div class="room-tag">${r.tag}</div>
+      <div class="room-name">${r.name}</div>
+      <ul class="room-features">
+        ${r.features.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      <div class="room-price">${r.price}</div>
+      <div class="room-price-label">${r.priceLabel}</div>
+    </div>`
+  ).join('');
+}
+
+let showingReviews = 6;
+function renderReviews() {
+  // Filter buttons
+  const filterEl = document.getElementById('reviews-filter');
+  filterEl.innerHTML = `
+    <button class="filter-btn active" onclick="filterReviews('all',this)">All (${DATA.reviews.length})</button>
+    <button class="filter-btn" onclick="filterReviews('positive',this)">Positive (${DATA.reviews.filter(r=>r.positive).length})</button>
+    <button class="filter-btn" onclick="filterReviews('5star',this)">5-Star (${DATA.reviews.filter(r=>r.stars===5).length})</button>
+  `;
+  renderReviewCards(DATA.reviews);
+}
+
+function filterReviews(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let filtered = DATA.reviews;
+  if (type === 'positive') filtered = DATA.reviews.filter(r => r.positive);
+  if (type === '5star') filtered = DATA.reviews.filter(r => r.stars === 5);
+  showingReviews = 6;
+  renderReviewCards(filtered);
+}
+
+function renderReviewCards(reviews) {
+  const el = document.getElementById('reviews-grid');
+  el.innerHTML = reviews.map((r, i) =>
+    `<div class="review-card${!r.positive?' negative':''}${i >= showingReviews?' hidden-review':''}">
+      <div class="review-top">
+        <div class="review-avatar">${r.name.charAt(0).toUpperCase()}</div>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-date">${r.date}</div>
+        </div>
+      </div>
+      <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="review-body">${r.body}</div>
+    </div>`
+  ).join('');
+  const lmBtn = document.getElementById('load-more-btn');
+  if (lmBtn) lmBtn.style.display = reviews.length <= showingReviews ? 'none' : 'inline-block';
+}
+
+function loadMoreReviews() {
+  showingReviews += 3;
+  document.querySelectorAll('.hidden-review').forEach((el, i) => {
+    if (i < 3) el.classList.remove('hidden-review');
+  });
+  if (document.querySelectorAll('.hidden-review').length === 0) {
+    document.getElementById('load-more-btn').style.display = 'none';
+  }
+}
+
+function renderContact() {
+  const el = document.getElementById('contact-info');
+  el.style.padding = 'clamp(2rem,5vw,4rem) var(--gap)';
+  el.innerHTML = `
+    <h3 style="font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;font-size:1.1rem;margin-bottom:1.5rem;">Contact & Location</h3>
+    <div class="contact-row">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-key">Address</div>
+        <div class="contact-val" style="white-space:pre-line;font-size:12px;font-weight:400;">${DATA.pg.address}</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <div class="contact-key">Hours</div>
+        <div class="contact-val">${DATA.pg.hours}</div>
+      </div>
+    </div>
+    <div class="contact-row" style="border-bottom:none;margin-bottom:1.5rem">
+      <div class="contact-icon">⭐</div>
+      <div>
+        <div class="contact-key">Rating</div>
+        <div class="contact-val">${DATA.pg.rating}/5 &nbsp;·&nbsp; ${DATA.pg.reviewCount} Reviews &nbsp;·&nbsp; ${DATA.pg.photoCount} Photos</div>
+      </div>
+    </div>
+    <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin-bottom:0.5rem;">Payment Methods</div>
+    <div class="payment-icons">
+      ${DATA.paymentMethods.map(m => `<span class="pay-tag">${m}</span>`).join('')}
+    </div>
+  `;
+  // Form payment icons
+  const formPay = document.getElementById('form-payment-icons');
+  if (formPay) formPay.innerHTML = DATA.paymentMethods.map(m => `<span class="pay-tag">${m}</span>`).join('');
+}
+
+function renderFooter() {
+  const el = document.getElementById('footer-grid');
+  el.innerHTML = `
+    <div class="footer-col">
+      <div class="footer-logo">Sukoon<span>.</span></div>
+      <div class="footer-tagline">${DATA.pg.tagline} Premium PG accommodation in Aundh, Pune — established ${DATA.pg.established}.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#rooms">Room Types</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Enquire Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Location</div>
+      <div style="font-size:11px;color:#666;line-height:1.8;">
+        ${DATA.pg.address.replace('\n', '<br>')}
+        <br><br>
+        <span style="color:#555;">Open 24×7 &nbsp;·&nbsp; Boys PG</span>
+      </div>
+    </div>
+  `;
+  document.getElementById('footer-est').textContent = `Est. ${DATA.pg.established}`;
+}
+
+/* ═══════════════════ CAROUSEL ═══════════════════ */
+let currentSlide = 0;
+const imageUrls = [
+  "https://content.jdmagicbox.com/v2/comp/pune/w2/020pxx20.xx20.241107202201.x1w2/catalogue/sukoon-pg-aundh-pune-paying-guest-accommodations-for-boy-student-5a1ledqkrz.jpg",
+  "https://content.jdmagicbox.com/v2/comp/pune/w2/020pxx20.xx20.241107202201.x1w2/catalogue/sukoon-pg-aundh-pune-hostels-8kcd34b649.jpg",
+  "https://content.jdmagicbox.com/v2/comp/pune/w2/020pxx20.xx20.241107202201.x1w2/catalogue/sukoon-pg-aundh-pune-hostels-1nyjmroo41.jpg",
+  "https://content.jdmagicbox.com/v2/comp/pune/w2/020pxx20.xx20.241107202201.x1w2/catalogue/sukoon-pg-aundh-pune-hostels-9gl2ymjwlc.jpg",
+  "https://content.jdmagicbox.com/v2/comp/pune/w2/020pxx20.xx20.241107202201.x1w2/catalogue/sukoon-pg-aundh-pune-hostels-wq00ka0ub8.jpg"
+];
+const slideLabels = ["Common Area", "Room View", "Shared Space", "Interior", "Property Exterior"];
+
+function initCarousel() {
+  const track = document.getElementById('carousel-track');
+  const dots = document.getElementById('carousel-dots');
+  imageUrls.forEach((url, i) => {
+    track.innerHTML += `
+      <div class="carousel-slide">
+        <img src="${url}" alt="${slideLabels[i]}" loading="${i===0?'eager':'lazy'}" onerror="this.style.display='none';this.parentElement.style.background='#1a1a1a'" />
+        <div class="slide-num">${String(i+1).padStart(2,'0')} / ${String(imageUrls.length).padStart(2,'0')} — ${slideLabels[i]}</div>
+      </div>
+    `;
+    dots.innerHTML += `<div class="dot${i===0?' active':''}" onclick="goToSlide(${i})"></div>`;
+  });
+  startAutoplay();
+}
+
+function updateCarousel() {
+  document.getElementById('carousel-track').style.transform = `translateX(-${currentSlide * 100}%)`;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+function carouselNext() { currentSlide = (currentSlide + 1) % imageUrls.length; updateCarousel(); resetAutoplay(); }
+function carouselPrev() { currentSlide = (currentSlide - 1 + imageUrls.length) % imageUrls.length; updateCarousel(); resetAutoplay(); }
+function goToSlide(i) { currentSlide = i; updateCarousel(); resetAutoplay(); }
+
+let autoplayTimer;
+function startAutoplay() { autoplayTimer = setInterval(carouselNext, 4000); }
+function resetAutoplay() { clearInterval(autoplayTimer); startAutoplay(); }
+
+/* ═══════════════════ SCROLL OBSERVER ═══════════════════ */
+function initScrollObserver() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+}
+
+/* ═══════════════════ UTILS ═══════════════════ */
+function toggleNav() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+function openMap() {
+  window.open(`https://www.google.com/maps/search/?api=1&query=${DATA.pg.mapLat},${DATA.pg.mapLng}`, '_blank');
+}
+function submitForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+  document.getElementById('enquiry-form').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+
+/* ═══════════════════ BOOT ═══════════════════ */
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
